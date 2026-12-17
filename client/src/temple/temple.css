@@ -1,0 +1,40 @@
+/* Styles for the temple HUD, scoped to .temple */
+.temple{--saf:#e8641b;--gold:#f2c14e;--deep:#2a0c08;--ink:#fff4e4}
+.temple *{box-sizing:border-box;min-width:0}
+.temple{position:fixed;inset:0;overflow:hidden;background:#1a0906;color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.temple canvas{display:block}
+.temple button{font:600 14px/1 Mukta,system-ui,sans-serif;color:var(--ink);background:rgba(42,12,8,.62);border:1px solid rgba(242,193,78,.45);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.temple button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.temple button.on{background:var(--saf);border-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+#intro{position:fixed;inset:0;display:grid;place-items:end center;padding:24px 20px 40px;background:linear-gradient(180deg,rgba(26,9,6,0) 20%,rgba(26,9,6,.55) 55%,rgba(26,9,6,.92));z-index:20;transition:opacity .6s}
+#intro.hide{opacity:0;pointer-events:none}
+#intro .card{max-width:560px;text-align:center}
+#intro h1{font:400 clamp(36px,9vw,58px)/1.05 "Yatra One",serif;color:var(--gold);margin:0 0 6px;text-shadow:0 2px 24px rgba(232,100,27,.6)}
+#intro .en{font-weight:700;font-size:18px;letter-spacing:.02em;margin:0 0 14px}
+#intro p{margin:0 auto 18px;max-width:46ch;color:#f3dcc4}
+#enter{font-size:18px;min-height:54px;padding:0 34px;background:var(--saf);border-color:var(--gold);border-radius:16px}
+#enter:disabled{opacity:.6}
+#intro .how{font-size:14px;color:#e6c7a8;margin-top:14px}
+
+
+#zone{position:fixed;top:14px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;z-index:5;transition:opacity .5s;opacity:0;max-width:62vw}
+#zone b{display:block;font:400 22px/1.15 "Yatra One",serif;color:var(--gold);text-shadow:0 2px 10px rgba(0,0,0,.7)}
+#zone span{font-size:13px;color:#fbe9d6;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+#map{position:fixed;top:12px;left:12px;width:120px;height:102px;border-radius:12px;border:1px solid rgba(242,193,78,.45);z-index:5;background:rgba(42,12,8,.5)}
+.temple.intro #tools,.temple.intro #map{display:none}
+#tools{position:fixed;top:12px;right:12px;display:flex;flex-direction:column;gap:8px;z-index:6;align-items:flex-end}
+#tools button{min-width:78px}
+#ring{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:6;display:none;background:var(--saf);border-color:var(--gold);font-size:16px;padding:0 24px}
+#joy{position:fixed;width:120px;height:120px;border-radius:50%;border:2px solid rgba(242,193,78,.5);background:rgba(42,12,8,.25);display:none;z-index:4;pointer-events:none;transform:translate(-50%,-50%)}
+#knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(242,193,78,.8)}
+#hint{position:fixed;left:16px;bottom:18px;font-size:13px;color:#f6e0c8;z-index:4;pointer-events:none;text-shadow:0 1px 6px #000;max-width:50vw}
+.panel{position:fixed;right:12px;top:12px;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:rgba(32,10,6,.92);border:1px solid rgba(242,193,78,.5);border-radius:16px;padding:16px 18px;z-index:10;display:none}
+.panel h2{font:400 22px/1.1 "Yatra One",serif;color:var(--gold);margin:0 0 10px}
+.panel ul{margin:0 0 12px;padding-left:18px}
+.panel li{margin:3px 0}
+.panel .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.panel small{color:#d9b897;display:block;margin-bottom:10px}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:rgba(232,100,27,.92);padding:8px 16px;border-radius:12px;z-index:7;opacity:0;transition:opacity .4s;pointer-events:none;font-weight:600;max-width:86vw;text-align:center}
